@@ -3824,6 +3824,7 @@ body{background:#DDC5AD}
 .cwr .cwt{order:4;flex:1 1 100%!important;width:100%;padding-inline-start:4px;text-align:start}
 .cwr .cwli{font-size:11.5px;padding-inline-start:.85em;text-indent:-.85em;line-height:1.5;overflow-wrap:normal;word-break:normal}
 body[data-sec="care"] #sheet .txt,body[data-sec="care"] #sheet .card-title .hl,body[data-sec="care"] #sheet li span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.rhead .footer-dua.inhd{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.5}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#C47676"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مفكرتي">
 </head>
@@ -4816,7 +4817,7 @@ document.addEventListener("click",e=>{if(EDIT||sec!=="goals")return;if(gDragged)
   if(a==="gmanage"){GM=!GM;render();if(GM)toast("اضغطي على أي نص لتعديله، والدائرة الملوّنة لتغيير لون العنوان");}
   else if(a==="gadd")gridDialog(null);
   else if(a==="gedit"&&g)gridDialog(g);
-  else if(a==="gremove"&&g){if(window._gdel===g.id){window._gdel=null;S.vgrids=S.vgrids.filter(x=>x!==g);save();render();toast("حُذفت الشبكة");}else{window._gdel=g.id;toast("اضغطي × مرة ثانية لحذف الشبكة");setTimeout(()=>{if(window._gdel===g.id)window._gdel=null;},3000);}}
+  else if(a==="gremove"&&g){S.vgrids=S.vgrids.filter(x=>x!==g);save();render();toast("حُذفت الشبكة");}
   else if(a==="gpick"&&g)gridPick(g,+b.dataset.i);
   else if((a==="gzin"||a==="gzout")&&g){const i=+b.dataset.i;g.cells=g.cells||{};const c=g.cells[i]=g.cells[i]||{};const z=c.z||1,mn=c.fit==="contain"?.5:1;c.z=Math.round(Math.max(mn,Math.min(4,a==="gzin"?z+.2:z-.2))*10)/10;if(c.z===1)delete c.z;save();render();toast("الحجم: "+AR(Math.round((c.z||1)*100))+"٪");}
   else if(a==="gfit"&&g){g.cells=g.cells||{};fitCell(g,+b.dataset.i);save();render();toast("صار الإطار على شكل الصورة");}
@@ -5741,7 +5742,7 @@ window.addEventListener("click",e=>{if(_delOK)return;const b=e.target.closest&&e
   let lb=(b.getAttribute("aria-label")||b.getAttribute("title")||"").replace(/^(حذف|إزالة)\s*/,"").trim();if(/^(حذف|إزالة|العنصر|الصورة|الرابط)?$/.test(lb))lb="";
   if(!lb){const li=b.closest("li,.cwr,.agroup,.card,.spitem,.mi");const t=li&&li.querySelector(".txt,.tx,.card-title .hl,.lit,.micap");if(t)lb=(t.value||t.textContent||"").trim().slice(0,40);}
   let msg=null;const isImg=b.matches("[data-iimgx],.ri-x,#rimx,#bcvdel"),isLk=b.matches("[data-ilkx]");if(isImg||isLk){msg={q:isImg?"هل تريدين حذف الصورة فقط؟":"هل تريدين حذف الرابط فقط؟",s:lb?`النص «${esc(lb)}» يبقى كما هو.`:"النص يبقى كما هو."};}
-  askDel(lb,()=>{_delOK=true;try{b.click();}finally{_delOK=false;}},msg);if(msg){const y=document.querySelector(".dcf .dcfy");if(y)y.textContent=isImg?"حذف الصورة":"حذف الرابط";}},true);
+  askDel(lb,()=>{_delOK=true;try{const tt=document.getElementById("toast");if(tt)tt.textContent="";b.click();const t2=document.getElementById("toast");if(b.isConnected&&t2&&/مرة ثانية|مرّة ثانية/.test(t2.textContent))b.click();}finally{_delOK=false;}},msg);if(msg){const y=document.querySelector(".dcf .dcfy");if(y)y.textContent=isImg?"حذف الصورة":"حذف الرابط";}},true);
 /* ===== v111: prayer journey in صلاتي (wudu → salah → adhkar → dua) ===== */
 function grpFind(re){const G=adhkarGroups()||[];return G.find(g=>re.test(g.title||g.t||""));}
 function grpProg(g){if(!g||!g.items||!g.items.length)return [0,0];const c=((S.days[ck()]||{}).ctr)||{};return [g.items.filter(x=>(c[x.id]||0)>=(+x.n||1)).length,g.items.length];}
